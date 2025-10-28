@@ -1,4 +1,0 @@
-# Requirements moved to temperature_checker/requirements.txt
-# To install dependencies for the temperature checker run:
-# python -m pip install -r temperature_checker/requirements.txt
-

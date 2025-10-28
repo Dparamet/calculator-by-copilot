@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Temperature Checker</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 2rem; }
+      label, input { font-size: 1.1rem }
+      button { margin-left: .5rem }
+      #result { margin-top: 1rem; font-weight: bold }
+    </style>
+  </head>
+  <body>
+    <h1>Check Temperature</h1>
+    <p>Enter a city name to get the current temperature.</p>
+
+    <div>
+      <label for="city">City:</label>
+      <input id="city" placeholder="e.g. London" />
+      <button id="check">Check</button>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+
+    <script>
+      const btn = document.getElementById('check');
+      const cityEl = document.getElementById('city');
+      const result = document.getElementById('result');
+
+      btn.addEventListener('click', async () => {
+        const city = cityEl.value.trim();
+        if (!city) {
+          result.textContent = 'Please enter a city name.';
+          return;
+        }
+        result.textContent = 'Looking up...';
+        try {
+          const res = await fetch(`/weather?city=${encodeURIComponent(city)}`);
+          const data = await res.json();
+          if (!res.ok) {
+            result.textContent = data.error || 'Failed to fetch temperature.';
+            return;
+          }
+          result.textContent = `${data.city}: ${data.temp_c}°C — ${data.desc}`;
+        } catch (err) {
+          result.textContent = 'Network error: ' + err.message;
+        }
+      });
+    </script>
+  </body>
+</html>
